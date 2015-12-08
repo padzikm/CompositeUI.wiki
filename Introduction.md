@@ -6,4 +6,4 @@ This results in conclusion that when comes to displaying data to a user, the ser
 
 ### UI composition
 
-![Amazon example](https://www.google.pl/search?q=composite+ui&espv=2&source=lnms&tbm=isch&sa=X&ved=0ahUKEwjap5m0ms3JAhVMCSwKHUXDCXcQ_AUIBygB&biw=1745&bih=925#imgrc=uIS-DnjvdzsIXM%3A)
+![Amazon example](https://www.tigerteam.dk/wp-content/uploads/2015/02/Composite-UI-Amazon.png)
