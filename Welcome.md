@@ -10,3 +10,4 @@ Features:
 + scalling any subset of service actions - not only whole web applications and machines
 + caching can be used naturally at many levels
 + optimizing amount of server requests
++ including ready to use composite ui infrastructure library
