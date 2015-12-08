@@ -1,1 +1,1 @@
-Welcome to the CompositeUI wiki!
+Welcome to CompositeUI project - idea how to create composite ui in soa style architecture
