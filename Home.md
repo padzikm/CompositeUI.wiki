@@ -1,1 +1,1 @@
-Welcome to CompositeUI project - idea how to create composite ui in soa style architecture
+Welcome to CompositeUI project, which shows my idea how to create composite ui in soa style architecture
