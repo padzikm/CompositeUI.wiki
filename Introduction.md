@@ -6,12 +6,9 @@ This results in conclusion that when comes to displaying data to a user, the ser
 
 ### Service communication
 
-Services can't have references to each other, so they communicate asynchronously by messaging, for example via queues. When a user wants to perform some action, the command is sent to a specific service, and after handling this command, service publishes an event (or events) saying that some action has just took place in a system. After completing handling a command, the only data that can be published is composed of identificators, statuses and dates, so for example when a customer adds items to a shopping chart, an event class can look like:
-`public class ProductsAdded : IEvent
-{
-    public Guid CustomerId { get; set; }
-    public IEnumerable<Guid> ProductsIds { get; set; }
-}
+Services can't have references to each other, so they communicate asynchronously by messaging, for example via queues. When a user wants to perform some action, the command is sent to a specific service, and after handling this command, service publishes an event (or events) saying that some action has just took place in a system.  
+
+After completing handling a command, the only data that can be published is composed of identificators, statuses and dates. Of course data send in a command can contain any information appropriate for a handling service - that is if its service boundaries contain customer's names, then a name can be send in a command, but if customer's names are not included in this service boundaries, than it can't be passed to this service within command.
 
 ### UI composition example
 
