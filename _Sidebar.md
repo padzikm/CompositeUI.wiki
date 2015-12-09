@@ -1,4 +1,4 @@
-1. [**Welcome**](https://github.com/padzikm/CompositeUI/wiki)
+1. [**Welcome**](https://github.com/padzikm/CompositeUI/wiki)  
 1.1 [Features](https://github.com/padzikm/CompositeUI/wiki#features)  
 1.2 [Project overview](https://github.com/padzikm/CompositeUI/wiki#project-overview)  
 2. [**Introduction**](https://github.com/padzikm/CompositeUI/wiki/Introduction)  
