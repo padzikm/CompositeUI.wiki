@@ -1,5 +1,5 @@
 Public api can change even if we plan it very carefully, so there may be few concerns about it.  
-First, you may have created your service api, that for instance is called with ajax from javascript component and now new public api will duplicate it. There is simple solution to this - use attribute, that will allow decorated actions to respond only to public (internal) api and another attribute for reacting on service (external) api. In project these attributes are named InternalActionAttribute and ServiceActionAttribute respectively. Of course compiler must agree too, so you may have to add some nullable parametr to action if they have the same signature - ie object o parameter.  
+First, you may have created your service api, that for instance is called with ajax from javascript component and now new public api will duplicate its signature. There is simple solution to this - use attribute, that will allow decorated actions to respond only to public (internal) api and another attribute for reacting on service (external) api. In project these attributes are named InternalActionAttribute and ServiceActionAttribute respectively. Of course compiler must agree too, so you may have to add some nullable parametr to action if they have the same signature - ie object o parameter.  
 ```csharp
 [HttpGet]
 [InternalAction]
