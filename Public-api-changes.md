@@ -5,7 +5,7 @@ First, you may have created your service api, that for instance is called with a
 [InternalAction]
 public ActionResult PublicApi()
 {
-    //It will be fired only when request is made to main application and it's published internally to services web applications
+    //Fire only when request is made to main application and it's published internally to services web applications
     return View();
 }
 
@@ -13,7 +13,7 @@ public ActionResult PublicApi()
 [ServiceAction]
 public ActionResult PublicApi()
 {
-    //It will be fired only when request is made from outside to specific service, or as ChildAction eg for rendering view model
+    //Fire only when request is made from outside to specific service, or as ChildAction eg for rendering view model
     return View();
 }
 
@@ -21,7 +21,7 @@ public ActionResult PublicApi()
 [ChildActionOnly]
 public ActionResult PublicApi(object o)
 {
-    //It will be fired only when request is made as ChildAction eg for rendering view model, nullable not relevant parameter for compiler agreement
+    //Fire only when request is made as ChildAction eg for rendering view model, nullable not relevant parameter for compiler agreement
     return View();
 }
 ```
