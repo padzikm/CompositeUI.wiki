@@ -5,9 +5,9 @@ In a result of identifying page elements we may have a mockup, ui documentation,
 So **if we already know what widgets to display and we know their description, we should write down their names, so that we can identify them on a specific page**.  
 In this way we have a way to identify view models that are returned from services, because **each widget will be rendered by one specific view model**.  
 
-### Widget format
+### Widgets format
 
-Elements on a page can look differently according to for example user privilegies. Because widgets are rendered by view models, and we indetify these widgets in context of a specific page and not any other conditions, then view model must render themselves in appropriate format. For instace service responsible for a given view model can access user privileges and know to render it in a different style, but this will be transparent to other elements on a page.
+Elements on a page can look differently according to for example user privilegies. Because widgets are rendered by view models, and we identify these widgets in context of a specific page and not any other conditions, then view model must render themselves in appropriate format. For instace service responsible for a given view model can access user privileges and know to render it in a different style, but this will be transparent to other elements on a page.
 
 ### Amount of widgets
 
