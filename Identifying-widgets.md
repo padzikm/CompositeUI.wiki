@@ -5,6 +5,10 @@ In a result of identifying page elements we may have a mockup, ui documentation,
 So **if we already know what widgets to display and we know their description, we should write down their names, so that we can identify them on a specific page**.  
 In this way we have a way to identify view models that are returned from services, because **each widget will be rendered by one specific view model**.  
 
+### Widget format
+
+Elements on a page can look differently according to for example user privilegies. Because widgets are rendered by view models, and we indetify these widgets in context of a specific page and not any other conditions, then view model must render themselves in appropriate format. For instace service responsible for a given view model can access user privileges and know to render it in a different style, but this will be transparent to other elements on a page.
+
 ### Amount of widgets
 
 You can be worried about amout of widgets on a single page, but looking at [example](https://github.com/padzikm/CompositeUI/wiki/Introduction#ui-composition-example) you can see that widgets are often not a single html element, but a group of elements, which contain some service data and bunch of rather static html.  
@@ -15,4 +19,6 @@ The same is for example with forms. You probably don't want to display single in
 It would be great if all pages would be composed of medium size widgets, that are one to one mapping to a specific service ie single service will have all data needed for specific widget. Of course sometimes it won't be possible to have such clear boundaries for widgets, for instace in tables, or some elements will have multiple small widgets that come from different services, or we may not know exactly yet what will be in some widgets. Solution for this is to define aggregate widget, which won't be different from any other - it will have uniqe name per page and it will be rendered by one view model. Difference is that this view model will for example make ajax call on page load and ask for this widget as if it was separate page, so we can define eg. many small widgets in separate page and not make huge amount of widget within main page, or any elements changes will only affect this separate subsite.
 
 ### Widgets and caching
+
+### Grid for widgets
 
