@@ -6,7 +6,7 @@ First, you may have created your service api, that for instance is called with a
 public ActionResult PublicApi()
 {
     //Fire only when request is made to main application and it's published internally to services web applications
-    return View();
+    return ViewModel("widgetId", someAction);
 }
 
 [HttpGet]
@@ -28,5 +28,31 @@ public ActionResult PublicApi(object o)
 
 Another concern is about correspondence between public api and service reactive api - they must be exactly the same to automatically fire for a given request. This is more aspect of your perspective than a technical thing. Technically if public api changes, you will create its new counterpart in a given servie web application and you may just invoke abstracted dependency inside your service, no matter what action from.  
 It can also be that your service doesn't have many repetitive responses and on almost every request it provides uniqe response, so its not so abstracted away. It is then more generall question how do you react on these situations on any project - when you have specific api for a given page that's address is logically consistent with main page's address, so you don't have to wonder each time what this call does, and suddenly main page's address changes - do you also change other api's address to remain logically consistent, or do you leave it and use it as it is. In any case you can do it here - either you can move service action for example from one controller to another to remain fully consistent with main api, or you can create new simple corresponded service api that will for example call other action in possibly other controller, or return view model that will call original service api.  
+```csharp
+[InternalAction]
+public ActionResult NewPublicApi()
+{
+    //some abstracted component wil return needed data, no matter where it will be called from and we move all views for view models from old api location to this new one
+    var someModel = _someDependency.CreateModel();
+    return ViewModel("widgetId", page => page.Html.Action("NewPublicApi", new { model = someModel });
+}
+
+[InternalAction]
+public ActionResult NewPublicApi()
+{
+    //gather data needed for request and call previous api to render it without moving views
+    var someModel = _someDependency.CreateModel();
+    return ViewModel("widgetId", page => page.Html.Action("OldAction", "OldController", new { area = "OldArea", model = someModel });
+}
+
+[InternalAction]
+public ActionResult NewPublicApi()
+{
+    //do not gather any data and only return view models with required names that will call specific old actions and old action will return view, not view models
+    var viewModel = new ViewModel("widgetId", page => page.Html.Action("OldAction", "OldController", new { area = "OldArea" });
+    viewModel.ReturnAction = true;
+    return ViewModel(viewModel);
+}
+```
 
 Other question is how often does your public api changes? You probably start with most important subdomains and you want to make it as stable as possible, because next public elements and operations can naturally rely on them. Changing api probably will bite you in any system built in any approach, so it's not as much a technical problem, because it can be solved, as it is about your approach to solving this.
