@@ -8,7 +8,7 @@
 2.6 [Potencial problems](https://github.com/padzikm/CompositeUI/wiki/Introduction#potencial-problems-of-service-integration)  
 3. [Identifying widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets)
 4. [Delivering view models](https://github.com/padzikm/CompositeUI/wiki/Delivering-view-models)  
-4.1 [Internal routing](https://github.com/padzikm/CompositeUI/wiki/Internal-routing)
+4.1 [Internal routing](https://github.com/padzikm/CompositeUI/wiki/Internal-routing)  
 4.2 [Data in view models](https://github.com/padzikm/CompositeUI/wiki/Data-in-view-models)  
 5. [Rendering view models](https://github.com/padzikm/CompositeUI/wiki/Rendering-view-models)  
 5.1 [External routing](https://github.com/padzikm/CompositeUI/wiki/External-routing)  
