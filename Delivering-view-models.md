@@ -4,4 +4,4 @@
 
 ### Internal routing
 
-### Delivering view models
+### Returning view models
