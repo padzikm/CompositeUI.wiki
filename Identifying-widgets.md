@@ -22,5 +22,10 @@ It would be great if all pages would be composed of medium size widgets, that ar
 
 ### Widgets and caching
 
+Dividing system into separete services, which deliver data to page greatly increase system's caching capabilities. We can now cache individual components on a page separately, so the way in how we divide a page into widgets can have a lot of influence on building system.  
+
 ### Grid for widgets
 
+When we named all widget for a given page, we have all we need to place them in right places and order them to render themselves. We can eventually pass aditional parameters, such as id of container element, that specific view model will be inside, so view model can make ajax request and append its data to specific element.  
+
+In project there is main Web application, where you can find regular mvc view files. Each view is a composition of rendering view models and providing needed global elements, such as form tags.
