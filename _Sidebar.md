@@ -6,4 +6,5 @@
 2.4 [UI composition goals](https://github.com/padzikm/CompositeUI/wiki/Introduction#ui-composition-goals)  
 2.5 [Clues how to start](https://github.com/padzikm/CompositeUI/wiki/Introduction#clues-how-to-start)  
 2.6 [Possible problems](https://github.com/padzikm/CompositeUI/wiki/Introduction#possible-problems-of-service-integration)  
+3. [Identifying widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-client-elements)
 
