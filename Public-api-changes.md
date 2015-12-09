@@ -55,4 +55,4 @@ public ActionResult NewPublicApi()
 }
 ```
 
-Other question is how often does your public api change? You probably start with most important subdomains and you want to make their public api as stable as possible, because next public elements and operations can naturally rely on them. Changing api probably will bite you in any system built in any approach, so it's not as much a technical problem, because it can be solved, as it is about your approach to solving this.
+Other question is how often does your public api change? You probably start with most important subdomains and you want to make their public api as stable as possible, because next public elements and operations can naturally rely on them. Changing api probably will bite you in any system built in any approach, so it's not as much a technical issue, because it can be solved, as it is about your approach to this subject in general.
