@@ -8,7 +8,7 @@
 2.6 [Potencial problems](https://github.com/padzikm/CompositeUI/wiki/Introduction#potencial-problems-of-service-integration)  
 3. [Identifying widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets)  
 3.1 [Naming widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets#naming-widgets)  
-3.2 [Amount of widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets#amount-of-widgets)
+3.2 [Amount of widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets#amount-of-widgets)  
 3.3 [Widgets and service boundaries](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets#widgets-and-service-boundaries)  
 3.4 [Widgets and caching](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets#widgets-and-caching)  
 4. [Delivering view models](https://github.com/padzikm/CompositeUI/wiki/Delivering-view-models)  
