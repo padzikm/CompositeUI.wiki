@@ -27,7 +27,7 @@
 9. [**Dependency injection**](https://github.com/padzikm/CompositeUI/wiki/Dependency-injection)
 10. [**Public api changes**](https://github.com/padzikm/CompositeUI/wiki/Public-api-changes)
 11. [**Tables**] (https://github.com/padzikm/CompositeUI/wiki/Tables)
-12. [**Cross-service validation**](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation)
+12. [**Cross-service validation**](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation)  
 12.1 [Server-side validation](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation#server-side-validation)  
 12.2 [Client-side validation](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation#client-side-validation)
 13. [**CRUD**](https://github.com/padzikm/CompositeUI/wiki/CRUD)
