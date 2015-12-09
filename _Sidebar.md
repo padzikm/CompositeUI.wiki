@@ -5,7 +5,7 @@
 2.3 [Service communication](https://github.com/padzikm/CompositeUI/wiki/Introduction#service-communication)  
 2.4 [UI composition goals](https://github.com/padzikm/CompositeUI/wiki/Introduction#ui-composition-goals)  
 2.5 [Clues how to start](https://github.com/padzikm/CompositeUI/wiki/Introduction#clues-how-to-start)  
-2.6 [Possible problems](https://github.com/padzikm/CompositeUI/wiki/Introduction#possible-problems-of-service-integration)  
+2.6 [Potencial problems](https://github.com/padzikm/CompositeUI/wiki/Introduction#potencial-problems-of-service-integration)  
 3. [Identifying widgets](https://github.com/padzikm/CompositeUI/wiki/Identifying-widgets)
 4. [Delivering view models](https://github.com/padzikm/CompositeUI/wiki/Delivering-view-models)  
 4.1 [Internal routing](https://github.com/padzikm/CompositeUI/wiki/Internal-routing)
