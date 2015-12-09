@@ -5,6 +5,8 @@ In a result of identifying page elements we may have a mockup, ui documentation,
 So **if we already know what widgets to display and we know their description, we should write down their names, so that we can identify them on a specific page**.  
 In this way we have a way to identify view models that are returned from services, because **each widget will be rendered by one specific view model**.  
 
+In project there is UIKeys folder in Web.Common project, where you can find all widgets names in a system. For each controller there is a separate class, within which there are subclasses representing specific action, so you can navigate to components names by page address as controller name and action within controller. There are also folders for each area, where you can again see classes for controllers and subclasses for actions in these controllers, which correspond to page addresses.  
+
 ### Widgets format
 
 Elements on a page can look differently according to for example user privilegies. Because widgets are rendered by view models, and we identify these widgets in context of a specific page and not any other conditions, then view model must render themselves in appropriate format. For instace service responsible for a given view model can access user privileges and know to render it in a different style, but this will be transparent to other elements on a page.
