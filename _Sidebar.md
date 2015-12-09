@@ -1,4 +1,4 @@
-1. [Welcome](https://github.com/padzikm/CompositeUI/wiki/Welcome)
+1. [Welcome](https://github.com/padzikm/CompositeUI/wiki)
 2. [Introduction](https://github.com/padzikm/CompositeUI/wiki/Introduction)  
 2.1 [UI composition example](https://github.com/padzikm/CompositeUI/wiki/Introduction#ui-composition-example)  
 2.2 [Service separation](https://github.com/padzikm/CompositeUI/wiki/Introduction#service-separation)  
