@@ -10,6 +10,8 @@ public ActionResult PostAction(ServiceModel model, IEnumerable<Guid> OtherServic
 
 ### Server-side validation
 
+Example of this you can see in TestArea/Test/AddCustomer action  
+
 Validating on server side relies on transactions set up in main application action, so when we validate our data and return some sort of validation errors, other part of that request included that should be in the same transaction will be rollback. To signal validation error we can throw any kind of exception, so this exception will be rethrow in main application, and if not handled will rollback transaction. However validation exception is different from for example database deadlock exception, so main application should treat it differently. Therefore there is InvalidModelException defined in project, so main app can easily differentiate it from other exceptions and take appropriate actions.
 ```csharp
 [HttpPost]
