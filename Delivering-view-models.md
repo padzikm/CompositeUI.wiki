@@ -4,4 +4,6 @@
 
 ### Internal routing
 
+### Data in view models
+
 ### Returning view models
