@@ -67,3 +67,25 @@ Of course it will only work when post request goes to the same address as get ac
 To sum up when one action throws InvalidModelException, all actions are once again called with additional parameter and because main application can only publish request and ask for sth with parameter, it's up to each service action if it checks this parameter and reacts on it as main app wishes. In a result it's possible to do it, but should be used with caution, as all services should remember to check this parameter (or you can decorate them with some attribute, but you still should return full view models).
 
 ### Client-side validation
+
+Examples of this you can see in ProductDrafts/Add and ProductDrafts/Edit actions  
+
+As server side validation can be helpful in some scenarios, you probably want to make aggressive client side validation and don't rely on server side validation. With this almost all request that get to the system should have correct data, and if doesn't, it can indicate that someone intentionally messed with it.  
+Handling client validation on our private data is very easy - we can define our scripts, or use built in. When we want to validate for example OtherServiceIds collection we must find a way to add rule to other service data. In project I'm using built in jquery validation engine.  
+Adding a rule to other service relies on an observation how data is binded into action's parameter - by default by input name element. As a result when we define that when sending specific request there will be some data publicly available in request data, each with well defined and unique name within page context, there is a conclusion, that on this page there will be html elements with these names, because this is how data is binded. We also assume in project, that all data publicly available must be displayed with element that will display validation messages. We don't care which service holds that data, or if it's truly html element, or it's just some hidden input that changes its values in reaction to some events. All we need to do is to bind our client validator to element with given name - we know that there will be somewhere place where validation messages will be displayed and whole machanics will be taken by validation template library.  
+Example of adding rules from one service to another, when we know that there will be publicly available IEnumerable\<Guid\> OtherServiceIds parameter and we want it to not be empty, while service that contains this data is unaware of this rule and we don't introduce coupling between these services.  
+```js
+<script type="text/javascript">
+    $(function () {
+        $("[name='OtherServiceIds']").rules("add", { "OtherServiceIds": true, messages: { "OtherServiceIds": "Validation message here" } });
+
+        jQuery.validator.unobtrusive.adapters.addBool("OtherServiceIds");
+
+        jQuery.validator.addMethod("OtherServiceIds", function (value, element, params) {
+            if (value === null || value.length === 0)
+                return false;
+            return true;
+        });
+    });
+</script>
+```
