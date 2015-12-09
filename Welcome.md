@@ -1,6 +1,6 @@
 # Welcome to CompositeUI project
 
-This project shows how to create composite UI in asp.net mvc in service oriented architecture style.
+This project shows how to create composite UI in asp.net mvc in service oriented architecture style
 
 Features:
 + developing services independently from each other
@@ -10,4 +10,4 @@ Features:
 + scalling any subset of service actions - not only whole web applications and machines
 + caching can be used naturally at many levels
 + optimizing amount of server requests
-+ including ready to use composite ui infrastructure library
++ including ready to use composite ui infrastructure component
