@@ -25,4 +25,5 @@
 15. [Optimizing network calls](https://github.com/padzikm/CompositeUI/wiki/Optimizing-network-calls)
 16. [Scalling](https://github.com/padzikm/CompositeUI/wiki/Scalling)
 17. [Clientside communication](https://github.com/padzikm/CompositeUI/wiki/Clientside-communication)
-18. [Summary](https://github.com/padzikm/CompositeUI/wiki/Summary)
+18. [Deployment](https://github.com/padzikm/CompositeUI/wiki/Deployment)
+19. [Summary](https://github.com/padzikm/CompositeUI/wiki/Summary)
