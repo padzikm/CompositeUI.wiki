@@ -34,6 +34,6 @@ Despite composing user interface in a different way, we still want to be able to
 + one component should provide some sort of grid for view models, where they can render themselves
 + one component will be responsible for integrating services and providing configuration for them
 
-### Possible problems of service integration
+### Potencial problems of service integration
 
 Integration of services introduces cental point of dependency, that can bring us new problems. It has to know what actions from which services to call on a given requests and what data need to be passed, so in essence it needs to know a lot about services. If a service changes, this integration point also has to change, and this may leads to conflicts with other services.
