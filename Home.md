@@ -1,5 +1,7 @@
 # ***Welcome to CompositeUI project***
 
+### Project overview
+
 This project shows how to create composite UI in asp.net mvc in service oriented architecture style
 
 Code includes ready to use composite ui infrastructure component - download sources and include ***Service.Infrastructure*** project into your solution
@@ -12,6 +14,3 @@ Code includes ready to use composite ui infrastructure component - download sour
 + scalling any subset of service actions - not only whole web applications and machines
 + caching can be used naturally at many levels
 + optimizing amount of server requests
-
-### Project overview
-
