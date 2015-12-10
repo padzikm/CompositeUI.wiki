@@ -7,7 +7,7 @@ First, for service views, areas, static content, scripts, etc in main web app fo
 
 Second, each service web app's bin folder containig all dependencies and config files will be copied into folder named the same as previously - service name with "Service" suffix, that will be placed in bin folder of main app. In this way, all services will be placed in different folder with its dependencies, not conflicting with each other and main application, and can be easily accessed with relative paths.  
 
-In project, for development purposes, there are simple postbuild commands in each visual studio service web app, eg:  
+In project, for development purposes, there are simple postbuild commands in each visual studio service web app, eg for CustomerService:  
 ```
 xcopy "$(TargetDir)*" “$(SolutionDir)src\Web\bin\CustomersService\” /s /i /y
 xcopy “$(ProjectDir)Views” “$(SolutionDir)src\Web\CustomersService\Views\” /s /i /y
