@@ -56,6 +56,7 @@ Next question is what about actions that render widgets for get request, but won
 We don't want to allow them to fire on each get and post request, because that can easily get us into confiusion what is going on, so we can decorate these actions with appropriate attribute - for example GetAndReplayPostAttribute:  
 ```csharp
 [GetAndReplayPost]
+[InternalAction]
 public ActionResult PostAction()
 {
    //construct view model that will be displayed on get request and when any service throws InvalidOperationException
