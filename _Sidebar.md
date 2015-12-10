@@ -36,7 +36,7 @@
 13.3 [Update](https://github.com/padzikm/CompositeUI/wiki/CRUD#update)  
 13.4 [Delete](https://github.com/padzikm/CompositeUI/wiki/CRUD#delete)  
 13.5 [Preview](https://github.com/padzikm/CompositeUI/wiki/CRUD#preview)  
-14. [**Caching**](https://github.com/padzikm/CompositeUI/wiki/Caching)
+14. [**Caching**](https://github.com/padzikm/CompositeUI/wiki/Caching)  
 14.1 [Widgets](https://github.com/padzikm/CompositeUI/wiki/Caching#widgets)  
 14.2 [View models](https://github.com/padzikm/CompositeUI/wiki/Caching#view-models)  
 14.3 [Pages](https://github.com/padzikm/CompositeUI/wiki/Caching#pages)  
