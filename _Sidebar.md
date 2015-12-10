@@ -33,7 +33,7 @@
 13. [**CRUD**](https://github.com/padzikm/CompositeUI/wiki/CRUD)  
 13.1 [Service private data](https://github.com/padzikm/CompositeUI/wiki/CRUD#service-private-data)  
 13.2 [Create](https://github.com/padzikm/CompositeUI/wiki/CRUD#create)  
-13.3 [Update](https://github.com/padzikm/CompositeUI/wiki/CRUD#update)
+13.3 [Update](https://github.com/padzikm/CompositeUI/wiki/CRUD#update)  
 13.4 [Delete](https://github.com/padzikm/CompositeUI/wiki/CRUD#delete)  
 13.5 [Preview](https://github.com/padzikm/CompositeUI/wiki/CRUD#preview)  
 14. [**Caching**](https://github.com/padzikm/CompositeUI/wiki/Caching)
