@@ -42,6 +42,6 @@
 14.3 [Pages](https://github.com/padzikm/CompositeUI/wiki/Caching#pages)  
 15. [**Optimizing network calls**](https://github.com/padzikm/CompositeUI/wiki/Optimizing-network-calls)
 16. [**Scalling**](https://github.com/padzikm/CompositeUI/wiki/Scalling)
-17. [**Clientside communication**](https://github.com/padzikm/CompositeUI/wiki/Clientside-communication)
+17. [**Client-side communication**](https://github.com/padzikm/CompositeUI/wiki/Client-side-communication)
 18. [**Deployment**](https://github.com/padzikm/CompositeUI/wiki/Deployment)
 19. [**Summary**](https://github.com/padzikm/CompositeUI/wiki/Summary)
