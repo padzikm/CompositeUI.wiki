@@ -7,7 +7,7 @@ Main application javascript code:
 <script type="text/javascript">
     var ajaxRequests = []; //each service registers its querystring and callback
     $(document).ready(function() {
-        $(window).load(function () {
+        $(window).load(function () { //invoking as the last onpageload handler
             var ajaxData = "";
             for (var i = 0, len = ajaxRequests.length; i < len; ++i) {
                 ajaxData += ajaxRequests[i].queryString;
@@ -16,7 +16,7 @@ Main application javascript code:
             }
             $.ajax({
                 method: "GET",
-                url: "@Url.Action("NetworkingData")",
+                url: "@Url.Action("DataForThisPage")",
                 data: ajaxData,
                 success: function (data) {
                     for (var i = 0, len = ajaxRequests.length; i < len; ++i)
