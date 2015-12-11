@@ -52,14 +52,14 @@ Example of sending two requests from one form for two separate transactions:
 <script type="text/javascript">
    $(function(){
        $("form").submit(function(e){
-           $("#customersData input").prop("disabled", true); //disable customers inputs so that form sends ony statistic data
+           $("#customersData input").prop("disabled", true); //optionally disable customers inputs so that form sends ony statistic data
            $.ajax({
               method: "POST",
               url: "/StatisticController/AddCustomer",
               data: $(this).serialize()
            });
-           $("#customersData input").prop("disabled", false); //enable customers inputs so that form sends them
-           $("#statisticsData input").prop("disabled", true); //disable statistic inputs so that form sends ony customers data
+           $("#customersData input").prop("disabled", false); //enable customers inputs so that form sends them if previously disabled
+           $("#statisticsData input").prop("disabled", true); //optionally disable statistic inputs so that form sends ony customers data
 
        });
    });
