@@ -56,7 +56,7 @@ public ActionResult CustomerSummary(Guid id)
 
 [OutputCache]
 [ServiceAction]
-public ActionResult CustomerData(Guid id)
+public ActionResult CustomerWidget(Guid id)
 {
     //whole widget is cached
     var customer = _databaase.Load<Customer>(id);
