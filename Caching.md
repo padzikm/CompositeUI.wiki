@@ -8,8 +8,9 @@ You can always cache whole pages, or data responses as in every web application 
 Example of caching whole response data from main app:  
 ```csharp
 [OutputCache]
-public ActionResult CustomerSummary(Guid customerId, string publicValue) //publicValue is not used but it allows to cache whole response according to this parameter
+public ActionResult CustomerSummary(Guid customerId, string publicValue)
 {
+   //publicValue is not used but it allows to cache whole response according to this parameter
    //handle request
 }
 ```
