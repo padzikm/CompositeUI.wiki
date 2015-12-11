@@ -16,7 +16,7 @@ Main application javascript code:
             }
             $.ajax({
                 method: "GET",
-                url: "@Url.Action("DataForThisPage")",
+                url: "@Url.Action("GetDataForThisPageAction")",
                 data: ajaxData,
                 success: function (data) {
                     for (var i = 0, len = ajaxRequests.length; i < len; ++i)
@@ -26,4 +26,23 @@ Main application javascript code:
         });
     });
 </script>
+```
+Main application action method gathering data:  
+```csharp
+[HttpGet]
+public ActionResult GetDataForThisPageAction()
+{
+    var vms = await GenerateJsonViewModels();
+    return Json(vms, JsonRequestBehavior.AllowGet);
+}
+```
+Service action returning data for its widgets:  
+```csharp
+[HttpGet]
+[InternalAction]
+public ActionResult GetDataForThisPageAction()
+{
+    var data = //gather data for all widgets from this service
+    return JsonViewModel(data);
+}
 ```
