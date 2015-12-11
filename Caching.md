@@ -63,6 +63,7 @@ public ActionResult CustomerData(Guid id)
     return View(customer);
 }
 ```
+Because we make ajax call directly to service action, we may cache its response in natural way.
 
 ### Pages
 
