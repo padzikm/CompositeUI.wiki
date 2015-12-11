@@ -1,8 +1,6 @@
-Examples of different caching strategies you can find in PubSubCache controller
+Examples of different caching strategies you can find in PubSubCache controller  
 
-### Widgets
-
-Creating page that is composed of separate widgets can use caching in natural way. Each widget can be cached at different levels
+Creating page that is composed of separate widgets can use caching in natural way. Each element can be cached at different levels separately.
 
 ### View models
 
@@ -14,15 +12,53 @@ Example of caching view model as child action:
 public ActionResult CustomerSummary(Guid customerId)
 {
    var viewModel("widgetId", page => page.Html.Action("CustomerSummary", new ( id = customerId });
-   viewModel.RenderAction = true;
+   viewModel.InvokeAction = true;
    // other actions
    return ViewModels(viewModel);
 }
 
 [OutputCache]
+[ServiceAction]
 [ChildActionOnly]
 public ActionResult CustomerSummary(Guid id)
 {
+    //whole view model is cached
+    var customer = _databaase.Load<Customer>(id);
+    return View(customer);
+}
+```
+Setting InvokeAction to true in ViewModel will prevent it from rendering view with given name and will actually call action method as specified while rendering view model. In this way we can cache chosen view models separately.  
+
+### Widgets
+
+As child action results are cached on server side, we may want to cache widgets on client side. For doing so when we render view model that is responsible for wanted to cache widget, we only return some javascript code, that when page will be loaded will call service directly to get specific widget, or data needed for rendering it. In any case we can cache whole response, so in this way we can cache whole widget. We can also combine view model caching with widget caching:  
+```csharp
+[HttpGet]
+[InternalAction]
+public ActionResult CustomerSummary(Guid customerId)
+{
+   var viewModel("widgetId", page => page.Html.Action("CustomerSummary", new ( id = customerId });
+   viewModel.InvokeAction = true;
+   // other actions
+   return ViewModels(viewModel);
+}
+
+[OutputCache]
+[ServiceAction]
+[ChildActionOnly]
+public ActionResult CustomerSummary(Guid id)
+{
+    //whole view model is cached
+    //we only returns javascript code to make direct ajax call for widget
+    return View(id);
+}
+
+
+[OutputCache]
+[ServiceAction]
+public ActionResult CustomerData(Guid id)
+{
+    //whole widget is cached
     var customer = _databaase.Load<Customer>(id);
     return View(customer);
 }
