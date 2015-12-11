@@ -49,7 +49,7 @@ public ActionResult CustomerSummary(Guid customerId)
 public ActionResult CustomerSummary(Guid id)
 {
     //whole view model is cached
-    //we only returns javascript code to make direct ajax call for widget
+    //we only return javascript code to make direct ajax call for widget
     return View(id);
 }
 
