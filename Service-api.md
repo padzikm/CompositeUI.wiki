@@ -25,3 +25,13 @@ public override void RegisterArea(AreaRegistrationContext context)
 }
 ```
 Notice that during registering area namespace is automatically captured and suffixed with ".Controllers" before storing in route, so if you register area from within namespace, that after adding ".Controllers" won't match your controller's namespace, then you must specify it manually.  
+
+As a result each url generated inside service will be automatically prefixed to point to this service. Because we can want to generate route that points to main application public api and not to private service api - for example button inside widget that will redirect user to different page on click - we can pass "_external_" parameter set to true when creating url. When this parameter is included in additional route values, then only main app routes will respond and will provide url pointing to main app public api. One thing to remember is that all service routes are registerd as areas, so when we want we want to create url from within area controller, then it's enough to just specify "_external_ parameter and rest of the route values as normal, but when you want to create public url from controller without area, then you have to delete the area value that is include in route values to be able to match controller without area in main app.  
+Example of generating public api url from within area controller:  
+```csharp
+Url.Action("AddCustomer", new { _external_ = true })
+```
+Example of generating public api url from within controller without area:  
+```csharp
+Url.Action("AddCustomer", new { area = "", _external_ = true })
+```
