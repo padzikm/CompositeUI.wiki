@@ -42,24 +42,25 @@ You can also want to enlist only some service actions in transaction and other a
 Example of sending two requests from one form for two separate transactions:  
 ```js
 <form method="POST">
-<div id="customersData">
-//render view models responsible for customer data widgets
-</div>
-<div id="statisticData">
-//render view models responsible for statistic data widgets
-</div>
+    <div id="customersData">
+        //render view models responsible for customer data widgets
+    </div>
+    <div id="statisticsData">
+        //render view models responsible for statistic data widgets
+    </div>
 </form>
 <script type="text/javascript">
    $(function(){
        $("form").submit(function(e){
-           $("#customersData input").prop("disabled", true);
+           $("#customersData input").prop("disabled", true); //disable customers inputs so that form sends ony statistic data
            $.ajax({
               method: "POST",
               url: "/StatisticController/AddCustomer",
               data: $(this).serialize()
            });
-           $("#customersData input").prop("disabled", false);
-           $("#statisticData input").prop("disabled", true);
+           $("#customersData input").prop("disabled", false); //enable customers inputs so that form sends them
+           $("#statisticsData input").prop("disabled", true); //disable statistic inputs so that form sends ony customers data
+
        });
    });
 </script>
