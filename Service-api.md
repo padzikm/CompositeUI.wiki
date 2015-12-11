@@ -37,5 +37,5 @@ Url.Action("AddCustomer", new { _external_ = true }) //Creates /SomeArea/SomeCon
 ```
 Example of generating public api url from within controller without area:  
 ```csharp
-Url.Action("AddCustomer", new { area = "", _external_ = true }) ////Creates /SomeController/AddCustomer
+Url.Action("AddCustomer", new { area = "", _external_ = true }) //Creates /SomeController/AddCustomer
 ```
