@@ -40,6 +40,9 @@ public ActionResult Update(Guid privateModelId)
     return ViewModel(viewModel);
 }
 ```
+Beacuse we make request for specific element, we refer to it with this element's name and include for it requested values. These values are in ServicePublicData, which can only allow to include id, status and datetime, as these are the only values that can be published outside service to others, so these are the only values that updating service can know.  
+To pass breadcrumbs to interested services breadcrumbs are stored in TempData dictionary, because it's available for all components during current request. Important thing is that breadcrumbs are gathered and stored in TempData after all services return their view models, so they can refer to them when they render their view models. While rendering view models interested service can look into TempData and check if any breadcrumbs were left for components that are currently rendered - if so, then they can get this breadcrumbs and include requested values in rendered component.  
+Because breadcrumbs are only valid insie one specific request, they are removed after all view models finish rendering.  
 
 ### Delete
 
