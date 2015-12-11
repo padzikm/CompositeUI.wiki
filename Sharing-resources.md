@@ -1,1 +1,1 @@
-Test
+Because all services are integrated into one process, they can share common resources such as session, tempdata, cookies and so on. When request comes, all services can access resources that are included in this requests and put their own values into sharing data - for example each service can include cookies and save data in session as if they were separate web applications hosted on different servers. 
