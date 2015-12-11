@@ -50,7 +50,7 @@ public ActionResult NewPublicApi()
 {
     //do not gather any data and only return view models with required names that will call specific old actions and old action will return view, not view models
     var viewModel = new ViewModel("widgetId", page => page.Html.Action("OldAction", "OldController", new { area = "OldArea" });
-    viewModel.ReturnAction = true;
+    viewModel.InvokeAction = true;
     return ViewModel(viewModel);
 }
 ```
