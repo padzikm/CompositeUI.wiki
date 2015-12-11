@@ -13,7 +13,7 @@ Example of action handling adding customer post request:
 ```csharp
 [HttPost]
 [InternalAction]
-public ActionResult AddCustomer([Bind(Prefix = CustomersServiceConst.ServiceName)] CustomerModel model, Guid customerId)
+public ActionResult AddCustomer([Bind(Prefix = CustomersConst.ServiceName)] CustomerModel model, Guid customerId)
 {
     //handling logic
     return RequestHandled();
