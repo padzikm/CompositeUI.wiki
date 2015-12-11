@@ -37,3 +37,30 @@ public async Task<ActionResult> AddCustomer(Guid testId)
 }
 ```
 You can enter different values of age and see that if every service completes successfully, command arrives to customers service queue and if age is not valid in orders service, exception is thrown and error is displayed and there is no message sent to queue.   
+
+You can also want to enlist only some service actions in transaction and other actions not, or in different transaction. For example when we can have form that have some relevant data, ie customer data and some statistic data ie how does user know about our page from - we want to create customer in transaction, but statistic data is not so important to rollback whole customer creation when for example its database goes down. In order to that we must pass some parameter to services,  that will say what parts of form we wish to handle now. For this purpose we can use widget names, as each form is composed of widgets. In this way these widget keys that we passed will be available for services and they can check which part of the form should they handled if they provided multiple widgets, or if they should handled at all if they provided only one widget. It's important to note that we can only ask services to respect main app's request, as we publishing request and invoking service actions directly, so checking widget names can be error prone. If you need this type of behaviour in many places, then you can for example add javascript onsubmit event handler and when user submits form send two separate request that will be handled separately in its own transactions without necessity of checking widget names.
+Example of sending two requests from one form for two separate transactions:  
+```js
+<form method="POST">
+<div id="customersData">
+//render view models responsible for customer data widgets
+</div>
+<div id="statisticData">
+//render view models responsible for statistic data widgets
+</div>
+</form>
+<script type="text/javascript">
+   $(function(){
+       $("form").submit(function(e){
+           $("#customersData input").prop("disabled", true);
+           $.ajax({
+              method: "POST",
+              url: "/StatisticController/AddCustomer",
+              data: $(this).serialize()
+           });
+           $("#customersData input").prop("disabled", false);
+           $("#statisticData input").prop("disabled", true);
+       });
+   });
+</script>
+```
