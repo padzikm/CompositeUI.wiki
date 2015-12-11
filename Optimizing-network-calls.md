@@ -46,3 +46,4 @@ public ActionResult GetDataForThisPageAction()
     return JsonViewModel(data);
 }
 ```
+Because this request goes to main application public api and therefore it is published to all services, each service has to provide data for all its widgets. This isn't a problem, because when we render view models from one service we may define data that is returned as one common object as we want - for example it will be one object, that will have many objects inside, each of them will be named the same as widgetId for which it carries data.
