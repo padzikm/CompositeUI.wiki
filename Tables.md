@@ -1,1 +1,3 @@
-Test
+### Server-side rendering
+
+### Client-side rendering
