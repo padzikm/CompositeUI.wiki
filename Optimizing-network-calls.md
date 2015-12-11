@@ -1,1 +1,29 @@
-Test
+Examples of this you can find in PubSubCache controller
+
+When rendering different widgets you probably won't do it at server side when handling request, but rather you will return layout with javascript from each widget that will call its service when page is loaded to get desired content. With many widgets on page this may lead to many server requests. We may solve this easily using integration all services into one process - during page loading each widget's javascript code will register its need for data in javascript object provided by main application. At the end when page loads and all widgets will register themselves for data, one ajax call will be make to main application public api, that will gather data from all services and send it back. After ajax call completes successfully, callback for each data request will be invoked, passing data returned from application. Because each service knows what it wants to get, it will gather its data from whole response.  
+Example of making one call for data on page loads:  
+Main application javascript code:  
+```js
+<script type="text/javascript">
+    var ajaxRequests = []; //each service registers its querystring and callback
+    $(document).ready(function() {
+        $(window).load(function () {
+            var ajaxData = "";
+            for (var i = 0, len = ajaxRequests.length; i < len; ++i) {
+                ajaxData += ajaxRequests[i].queryString;
+                if (i < len - 1)
+                    ajaxData += "&";
+            }
+            $.ajax({
+                method: "GET",
+                url: "@Url.Action("NetworkingData")",
+                data: ajaxData,
+                success: function (data) {
+                    for (var i = 0, len = ajaxRequests.length; i < len; ++i)
+                        ajaxRequests[i].callback(data); //each service's callback is invoked passing returned data
+                }
+            });
+        });
+    });
+</script>
+```
