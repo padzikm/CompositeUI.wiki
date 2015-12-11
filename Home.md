@@ -15,3 +15,4 @@ Code includes ready to use composite ui infrastructure component - download sour
 + caching can be used naturally at many levels
 + optimizing amount of server requests
 + adding new services in transparent way
++ independent from asp.net mvc version
