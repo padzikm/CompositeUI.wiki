@@ -19,6 +19,7 @@ public ActionResult AddCustomer([Bind(Prefix = CustomersServiceConst.ServiceName
 }
 ```
 Of course data which is public on page is available to all components, so main application can also use it:  
+```csharp
 [HttPost]
 public ActionResult AddCustomer(Guid customerId)
 {
