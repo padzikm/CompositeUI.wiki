@@ -26,7 +26,7 @@ public ActionResult Update(PrivateModel model, IEnumerable<Guid> OtherServiceIds
 }
 ```
 
-Because updated resource includes public data from other service, there must be publicly defined data from that service, which updating service can receive in action method. Furthermore as parameters are by default binded by names and form data is submitted in inputname=value way, there is a conclusion, that on this specific page there must be an element named OtherServiceIds. Moreover because this is data defined as public on this page, so other services can receive it, there must only one service that provides this data. In a result, updating service can leave breadcrumbs to other services saying: "if you are the one that render OtherServiceIds element, please include data with this specific ids". What does "include data" mean? It means that if user submits form without changing it, this requested data will be send in post data, so for example in case of listbox specifc items, which values are specified in breadcrumbs, have to be selected from the begining. Including breadcrumbs looks like below:  
+Because updated resource includes public data from other service, there must be publicly defined data from that service, which updating service can receive in action method. Furthermore as parameters are by default binded by names and form data is submitted in inputname=value way, there is a conclusion, that on this specific page there must be an element named OtherServiceIds. Moreover because this is data defined as public on this page, so other services can receive it, there must only one service that provides this data. In a result, updating service can leave breadcrumbs to other services saying: "if you are the one that renders OtherServiceIds element, please include data with this specific ids". What does "include data" mean? It means that if user submits form without changing it, this requested data will be send in post data, so for example in case of listbox specifc items, which values are specified in breadcrumbs, have to be selected from the begining. Including breadcrumbs looks like below:  
 ```csharp
 [HttpGet]
 [InternalAction]
@@ -36,7 +36,8 @@ public ActionResult Update(Guid privateModelId)
     var breadcrumbs = new Dictionary<string,List<ServicePublicData>>();
     var list = model.OtherServiceIds.Select(p => new ServicePublicData() { Id = p }).ToList();
     breadcrumbs.Add("OtherServiceIds", list);
-    return ViewModel(widgetId, model, breadcrumbs);
+    var viewModel = new ViewModel(widgetId, render model action, breadcrumbs);
+    return ViewModel(viewModel);
 }
 ```
 
