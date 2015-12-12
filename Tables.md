@@ -1,5 +1,88 @@
 ### Table order
 
+For rendering table we need two things - some identification of data that you want to render and order in which this data will be displayed in table. Most popular and simplest is identifying each row of table by some resourceId and displaying in each column properties that are binded to this resourceId. There may be cases when you want to identify each row by multiple identificators, so you can expand this approach to fits your needs, or you may check if these multiple identificators are in fact connected in some kind relation, so you can identify each row by one relationId.  
+For combining these two things we can notice that the same component that provides table order, also provides identificators for each row. Next we can say that table is composed of columns, so each column will be a separate widget. In this way when we want to create table, we define its columns as widgets and services will be responsible for delivering appropriate widgets as usual. For each row each column widget will be asked to provide its component, given as parameter row identificator.  
+There is also question what identificator of each row means. It must be data that is public to all services, because each column can be from different service boundary. From definition, data that is public can contain only id, status and datetime, so each row's identificator will be represented as object carrying these three properties.  
+As a result, when we services respond to published incoming request, the only data returned for table will be ordered table identificators. We can provide data for each column only when we know identificator of each row, but these are returned as TableViewModel with all other widgets for current page, so we know these data after each service finished providing view models. We can of course publish request to services once again, including table identificators as parameter, but it will be waste of server resources, especially if there is more than one table on page. Instead asking services once again, we can store identificators and ask for table in for example ajax request. To save bandwith we can store this data in a session taking advantage from integrating all services into one process, so we only send request for table, and not sending data needed for it.  
+Example of delivering table identificators in a given order:  
+```csharp
+public class PublicServiceData
+{
+    public string Id { get; set; }
+    public string Status { get; set; }
+    public DateTime? DateTime { get; set; }
+}
+
+public interface ITableOrderViewModel : IViewModel
+{
+    List<PublicServiceData> SortedIds { get; }
+}
+
+[HttpGet]
+[InternalAction]
+public ActionResult SomePage(some_parameters)
+{
+    var tableOrder = // get sorted order for given table
+    var tableViewModel = new TableOrderViewModel("tableId", tableOrder);
+    return ViewModel(tableViewModel);
+}
+```
+Example of storing provided data:  
+```csharp
+[HttpGet]
+public ActionResult SomePage()
+{
+    var viewModels = //generate view models
+    var tableOrders = viewModels.OfType<ITableOrderViewModel>().ToList(); //extracting data for every table
+    foreach(var data in tableOrders)
+    {
+        Session[data.Id] = data.SortedIds;
+        ViewData[data.Id] = data.SortedIds; //passing data on page for later use on client side
+    }
+}
+```
+Example of getting stored data:  
+```js
+<script type="text/javascript">
+    $(function () {
+        $.ajax({
+            method: "GET",
+            url: "@Url.Action("GetTable", new { key = "tableId" })",
+            success: function (data) {
+                //handling logic
+            },
+            error: function () { //rare case when user refreshes page before loading whole data and we will have concurrency issue
+                $.ajax({
+                    method: "GET",
+                    url: "@Url.Action("GetTable", new { key = tableId })",
+                    data: "@Html.Raw(serialized_order_data_for_table)",
+                    success: function (data) {
+                        //handling logic
+                    }
+                });
+            }
+        });
+    });
+</script>
+```
+```csharp
+[HttpGet]
+public ActionResult GetTable(string tableKey, List<ServicePublicData> orderData)
+{
+    if(orderData == null) //first attempt with only tableKey send to extract data from session
+    {
+        data = Session[tableKey];
+        Session.Remove(tableKey); //clean session storage
+    }
+    //generating table response
+}
+```
+You can see two attempts for getting table - first we make request only passing key to session data, so main application can extract data from session and pass it as parameter to services (we can let services extract data from session, but we can decouple them from knowing where data is stored and extract it in main app action). This will almost always succeed, but in some rare cases user may refresh page, before it is loaded and there may be following sequence of actions - request is handled again, widgets are gathered, order data for each table is stored in session, page is returned to user, ajax call for table from previously loaded page is handled and it removes data from session, ajax call for table from current page is handled and it finds that there is no data stored in session so it fails, second attempt is made - this time sending stored on client and serialized table order data. In most cases we will complete getting table successfully saving bandwith, but we're also prepared for rare cases, which can happen for example during high server load time.  
+
 ### Server-side rendering
 
+Example of this you can find in /ProductDrafts/Index action
+
 ### Client-side rendering
+
+Example of this you can find in /ProductDrafts/IndexDiff action
