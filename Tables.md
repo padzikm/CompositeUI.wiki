@@ -191,7 +191,7 @@ Example of function for one column:
     function @("firstColumnId")(id, data) {
         for (var i = 0, len = data.length; i < len && myServiceName_cachedTableIdData !== null; ++i) {
             if (data[i].Name === "MyServiceName") { //finding data for this service
-                myServiceName_cachedTableIdData = data[i].Object;
+                myServiceName_cachedTableIdData = data[i].Object; //cache data for my service to not look for it again
             }
          }
          for (var j = 0, llen = myServiceName_cachedTableIdData .length; j < llen; ++j) {
