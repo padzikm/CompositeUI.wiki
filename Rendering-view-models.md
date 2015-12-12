@@ -9,11 +9,38 @@ public interface IViewModel
 }
 ```
 
-### Executing view model
-
-
-
 ### External routing 
+
+Most probably view model will want to execute some service specific view, or action, so when this call will be executed, main application routing will search for route that will show what should be invoked. As a result, in order to execute service view, or action, each service has to register itself in main application's routing. Because each service is developed independently, there can be multiple routes that match the same view or action request, so each service must register itself in unique way.  
+To solve this, we register each service in main application routing with unique key - for example service name, as it is unique in whole system. In this way in global app's routing there will be multiple routes that can handle the same route, but each of them will fire only when specific key will match their own key.  
+Example of registering service routing with service key:  
+```csharp
+public class TestAreaAreaRegistration : ServiceAreaRegistration
+    {
+        public override string AreaName 
+        {
+            get 
+            {
+                return "TestArea";
+            }
+        }
+
+        public override void RegisterArea(AreaRegistrationContext context) 
+        {
+            CreateRoute( //creates custom route that will fire only when service key is passed
+                context,
+                CustomersConsts.ServiceName + "_TestArea_default",
+                CustomersConsts.ServiceName + "/TestArea/{controller}/{action}/{id}",
+                new { action = "Index", id = UrlParameter.Optional }
+            );
+        }
+
+        protected override string RouteServiceValue //service specific key
+        {
+            get { return CustomersConsts.RouteServiceValue; }
+        }
+    }
+```
 
 ### Finding physical view files
 
