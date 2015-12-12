@@ -129,6 +129,7 @@ Example of creating table:
     @viewModel.Execute(this);
 }
 ```
+You can see that you function for returning content for a cell can be either func or expression. This is because you can want to render more complicated content, so you want to execute view for each cell and for example make use of templates, so in order to get to the view you pass expression as in normal view model. On the other hand, if you want to provide simple value for each cell, then executing view each time will be unwanted, so you can pass func, because expression tress have some limitations - for example func can be much more complex and developed than expression which must be simple.  
 
 ### Client-side rendering
 
