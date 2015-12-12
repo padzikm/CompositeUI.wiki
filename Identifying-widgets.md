@@ -29,4 +29,19 @@ Dividing system into separete services, which deliver data to page greatly incre
 
 When we named all widget for a given page, we have all we need to place them in right places and order them to render themselves. We can eventually pass aditional parameters, such as id of container element, that specific view model will be inside, so view model can make ajax request and append its data to specific element.  
 
-In project there is main Web application, where you can find regular mvc view files. Each view is a composition of rendering view models and providing needed global elements, such as form tags.
+In project there is main Web application, where you can find regular mvc view files. Each view is a composition of rendering view models and providing needed global elements, such as form tags.  
+Example of grid:  
+```html
+<h2>header name</h2>
+@using (Html.BeginForm())
+{
+    <input type="hidden" name="testId" value="@ViewBag.Id"/>
+    <div>
+        //render view model for widget named "firstWidget"
+    </div>
+    <div>
+        //render view model for widget named "secondWidget"
+    </div>
+    <input type="submit" value="Send"/>
+}
+```
