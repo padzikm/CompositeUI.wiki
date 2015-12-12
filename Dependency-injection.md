@@ -58,3 +58,48 @@ public class WindsorControllerFactoryDecorator : DefaultControllerFactory
         }
     }
 ```
+There's now issue how to deliver this implementations to main app's container. For doing this we can define in web.config of main app to load each service's web application when main application starts:  
+```xml
+<system.web>
+    <compilation debug="true" targetFramework="4.5">
+      <assemblies>
+        <add assembly="CompositeUI.OneService.Web" /> //load this assembly on app start
+        <add assembly="CompositeUI.SecondService.Web" />
+      </assemblies>
+    </compilation>
+    <httpRuntime targetFramework="4.5" />
+</system.web>
+<assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <probing privatePath="bin\OneService;bin\SecondService" /> //look for assemblies also in these folders
+</assemblyBinding>
+```
+Now when main app's container is created we want to tell services apps to configure themselves and provide needed infrastrucre to main container. In order of doing so, we define abstract ServiceWindsorInstaller class, that will implement standard IWindsorInstaller interface, so we can extract instance of this class from each service app and execute it as normal dependency installer for main app container. Execution of these objects will be signal for each executing service, that app has started and it's time to configure its own container and provide configuration to main one:  
+```csharp
+public abstract class ServiceWindsorInstaller : IWindsorInstaller
+    {
+        protected readonly string _binPath; //bin path of main application
+
+        public ServiceWindsorInstaller(string binPath)
+        {
+            _binPath = binPath;
+        }
+
+        public abstract void Install(IWindsorContainer container, IConfigurationStore store);
+    }
+
+public class WindsorBootstraper : ServiceWindsorInstaller //private service container
+    {
+        private static volatile IWindsorContainer _container;
+        private static readonly object _lockObject = new object();
+
+        internal static IWindsorContainer Container { get { return _container; } }
+
+        public WindsorBootstraper(string binPath) : base(binPath) { }
+
+        public override void Install(IWindsorContainer container, IConfigurationStore store) //signal that app has started
+        {
+            var path = GetProjectPath();
+            ConfigureContainer(path); //configure service container
+            container.Install(new ExternalWindsorInstaller(path, _container)); //provide infrastructure needed for main app
+        }
+```
