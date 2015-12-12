@@ -67,7 +67,8 @@ public ActionResult SomePage()
     return ViewModel(viewModel);
 }
 ```
-One important thing to note is when we want to pass model to view, we have to specify it as model parameter. If we pass it with different parameter name, then it won't be included in view.
+One important thing to note is when we want to pass model to view, we have to specify it as model parameter. If we pass it with different parameter name, then it won't be included in view.  
+There is also a matter of invoking other actions, or views from rendered view - they also must be from given service. Solution to this is automatically provided by asp.net mvc, because every child view or action invoking will include parent route values, so when service specifc view is invoked, farther calls will include service key by default, so we can execute views naturally as in web application that is hosted on different server.  
 
 ### Finding physical view files
 
