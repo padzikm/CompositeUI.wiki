@@ -77,7 +77,7 @@ Example of general view engine that every service view engine implements specify
 ```csharp
 public abstract class ViewEngine : RazorViewEngine
     {
-        public abstract string RouteServiceValue { get; }
+        public abstract string RouteServiceValue { get; } //service key
 
         public override ViewEngineResult FindPartialView(ControllerContext controllerContext, string partialViewName, bool useCache)
         {
@@ -101,3 +101,6 @@ public abstract class ViewEngine : RazorViewEngine
 
 ### Template views
 
+In many cases we want to display widgets using templates, because for example we want that every row of a form looks identically. However we don't want to specify each template in each service, so that it can be found by service view engine - we want to create it once in main web application, so that each service can use it.  
+To solve this we register all service view engines first and as last we register main web app view engine. This is way asp.net mvc looks for a view - it asks every registered view engine to provide it with view and it stops after getting it. When main app's view engine is the last one and we ask for service specific view, asp.net mvc will as every service view enegine if it can provide view - only one of them will fire, as only one of them has matching service key. If it can't find specific for given route, then main app's view engine will be asked for it.  
+As a result we can define template views in main application, so when service view engine will be asked for a view it won't find it and main app's view engine will. So we can use templates created in main application. Furthermore if any service wants to create its own template it can define it itself with the same name as main application's, so when view in this service will ask for template with this view, service specific view engine - because it is asked first - will find that tempalte view and render it. So we can override template views from main application in each service separately, because if other service won't override it, it will render template from main application.
