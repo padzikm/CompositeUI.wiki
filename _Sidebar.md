@@ -52,4 +52,4 @@
 17. [**Scalling**](https://github.com/padzikm/CompositeUI/wiki/Scalling)
 18. [**Client-side communication**](https://github.com/padzikm/CompositeUI/wiki/Client-side-communication)
 19. [**Deployment**](https://github.com/padzikm/CompositeUI/wiki/Deployment)
-20. [**Including into project**](https://github.com/padzikm/CompositeUI/wiki/Including-into-project)
+20. [**Starting new project**](https://github.com/padzikm/CompositeUI/wiki/Starting-new-project)
