@@ -1,1 +1,1 @@
-Test
+Widgets on a page may want to communicate with each other - for example one can change its value when other user changes other value of other element. When these widgets come from one service, there is no problem, because inside one service, they can know everything about others and for example add event handler to some html elements. However we don't want to let widget from service to know other service's widget private html ids or names, as this will introduce coupling between services on client side.  
