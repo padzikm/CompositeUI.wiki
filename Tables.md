@@ -135,3 +135,69 @@ You can see that you function for returning content for a cell can be either fun
 
 Example of this you can find in /ProductDrafts/IndexDiff action  
 
+Rendering table on client side can be desired when table cells contain simple values, especially when table is quite big. In order to do that we must gather data for all columns and have a way to create each cell on client side.  
+For gathering table data we make use of integrating services into one process and make ajax call to main application api for json data. In this way each interested service will provide data for each column in one network call.  
+For doing this each service returns JsonViewModel which only carries data to main application and is never executed, so each service must provide one object - that will be serialized to json - for all columns that it is responsible for. Next when data is returned we must create table, so we want to have some javascript function for each column, that will be called to return content for each cell in given column. With each call appropriate row identificator will be passed to function and whole data returned from server, so each service can extract data that it needs in a way it wants. Because returned json is a collection of objects from all services, we have to find a way to differentiate these objects, because they may be the same, as services are developed independently. For this, each object returned from service is packed into wrapper object, that has two properties - Name and Object. Object is an actual object returned from service and name is unique name of this object in collection. This name can be for example service name, which is unique, so it is set by default if service won't provide name itselef.  
+Next question is how to define javascript function for each column. The simplest answer is they will have names exactly the same as column ids that they represent - column ids are unique per page, so there won't be name conflict. In this way for each cell, appropriate well defined function will be called with row identificator parameter and table data parameter.  
+Example of gathering json data:  
+```csharp
+[HttpGet]
+[InternalAction]
+public ActionResult GetTableData(List<ServicePublicData> tableOrdering)
+{
+    var data = //get data for table
+    return JsonViewModel(data);
+}
+```
+Example of creating table:  
+```js
+<script type="text/javascript">
+    $(function () {
+        $.ajax({
+            method: "GET",
+            url: "@Url.Action("GetTableData", new { key = "tableId" )",
+            success: createTableFunc,
+            error: function () {
+                $.ajax({
+                    method: "GET",
+                    url: "@Url.Action("GetTableData", new { key = "tableId" })",
+                    data: "@Html.Raw(serialized_table_ordering_data)",
+                    success: createTableFunc
+                });
+            }
+        });
+    });
+
+    var createTableFunc = function(data) {
+        var tableOrdering= @Html.Raw(serialized_table_ordering_to_json);
+        var table = "<table><thead><tr><th>First column</th><th>Second column</th></thead><tbody>";
+        for (var i = 0, len = tableOrdering.length; i < len; ++i) {
+            var obj = tableOrdering[i];
+            var row = "<tr>";
+            row += "<td>" + @("firstColumnId")(id, data) + "</td>";
+            row += "<td>" + @("secondColumnId")(id, data) + "</td>";
+            row += "</tr>";
+            table += row;
+        }
+        table += "</tbody></table>";
+        $("#table").append(table);
+    };
+</script>
+```
+Example of function for one column:  
+```js
+<script type="text/javascript">
+    function @("firstColumnId")(id, data) {
+        for (var i = 0, len = data.length; i < len; ++i) {
+            if (data[i].Name === "MyServiceName") { //finding data for this service
+                for (var j = 0, llen = data[i].Object.length; j < llen; ++j) {
+                    var obj = data[i].Object[j];
+                    if (obj.id === id) //finding content for current cell with given id
+                        return obj.Content;
+                }
+            }
+        }
+    };
+</script>
+```
+
