@@ -187,16 +187,19 @@ Example of creating table:
 Example of function for one column:  
 ```js
 <script type="text/javascript">
+    var myServiceName_cachedTableIdData = {};
     function @("firstColumnId")(id, data) {
         for (var i = 0, len = data.length; i < len; ++i) {
             if (data[i].Name === "MyServiceName") { //finding data for this service
-                for (var j = 0, llen = data[i].Object.length; j < llen; ++j) {
-                    var obj = data[i].Object[j];
-                    if (obj.id === id) //finding content for current cell with given id
-                        return obj.Content;
-                }
+                myServiceName_cachedTableIdData = data[i].Object;
+                break;
             }
-        }
+         }
+         for (var j = 0, llen = myServiceName_cachedTableIdData .length; j < llen; ++j) {
+             var obj = myServiceName_cachedTableIdData [j];
+             if (obj.id === id) //finding content for current cell with given id
+                return obj.Content;
+         }
     };
 </script>
 ```
