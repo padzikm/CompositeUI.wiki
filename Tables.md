@@ -202,3 +202,7 @@ Example of function for one column:
     };
 </script>
 ```
+
+### Nested tables
+
+Creating nested table inside given cell will depend on what data you need for rendering this table and in what order. If each nested table depends on parent cell identificator in which it is nested, then you have to have these identificators first, so then you can ask for identificators for nested table. When this is the case you can do nested tables recursive in the same way as main table - asking for ordering and then getting table, or data for this ordering. If however nested table won't depend on parent identificator, then you may just return data also for nested table and then calling rendering cell content will result in returning nested table.
