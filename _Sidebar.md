@@ -34,6 +34,7 @@
 12.1 [Table order](https://github.com/padzikm/CompositeUI/wiki/Tables#table-order)  
 12.2 [Server-side rendering](https://github.com/padzikm/CompositeUI/wiki/Tables#server-side-rendering)  
 12.3 [Client-side rendering](https://github.com/padzikm/CompositeUI/wiki/Tables#client-side-rendering)  
+12.4 [Nested tables](https://github.com/padzikm/CompositeUI/wiki/Tables#nested-tables)
 13. [**Cross-service validation**](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation)  
 13.1 [Server-side validation](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation#server-side-validation)  
 13.2 [Client-side validation](https://github.com/padzikm/CompositeUI/wiki/Cross-service-validation#client-side-validation)
