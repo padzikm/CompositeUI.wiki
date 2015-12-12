@@ -103,7 +103,7 @@ public ActionResult GetTable(List<ServicePublicData> tableOrdering)
 ```
 
 Example of creating table:  
-```csharp
+```html
 <table>
     <thead>
     <tr>
