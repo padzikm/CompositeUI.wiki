@@ -77,12 +77,60 @@ public ActionResult GetTable(string tableKey, List<ServicePublicData> orderData)
     //generating table response
 }
 ```
-You can see two attempts for getting table - first we make request only passing key to session data, so main application can extract data from session and pass it as parameter to services (we can let services extract data from session, but we can decouple them from knowing where data is stored and extract it in main app action). This will almost always succeed, but in some rare cases user may refresh page, before it is loaded and there may be following sequence of actions - request is handled again, widgets are gathered, order data for each table is stored in session, page is returned to user, ajax call for table from previously loaded page is handled and it removes data from session, ajax call for table from current page is handled and it finds that there is no data stored in session so it fails, second attempt is made - this time sending stored on client and serialized table order data. In most cases we will complete getting table successfully saving bandwith, but we're also prepared for rare cases, which can happen for example during high server load time.  
+You can see two attempts for getting table - first we make request only passing key to session data, so main application can extract data from session and pass it as parameter to services (we can let services extract data from session, but we can decouple them from knowing where data is stored and extract it in main app action). This will almost always succeed, but in some rare cases user may refresh page, before it is loaded and there may be following sequence of actions - request is handled again, widgets are gathered, order data for each table is stored in session, page is returned to user, ajax call for table from previously loaded page is handled and it removes data from session, ajax call for table from current page is handled and it finds that there is no data stored in session so it fails, second attempt is made - this time sending stored on client and serialized table order data. In most cases we will complete getting table successfully saving bandwith, but we're also prepared for rare cases, which can happen for example during server's high load time.  
 
 ### Server-side rendering
 
-Example of this you can find in /ProductDrafts/Index action
+Example of this you can find in /ProductDrafts/Index action  
+
+Rendering table on server side can be desired for example when we want to heavily use templates for many table cells which  would require lots of work on client side.  
+When request is made for whole table, each service delivers TableViewModel for given column widget, that can display cell content for a given row identificator. Because services may want to provide behaviour for a given table, TableViewModel derives from normal ViewModel, so it can render for example service's javascript code when asked for render itself.  
+Example of creating widget for column:  
+```csharp
+public ITableViewModel : IViewModel
+{
+    MvcHtmlString Execute(WebViewPage viewPage, ServicePublicData id);
+}
+
+[HttpGet]
+[InternalAction]
+public ActionResult GetTable(List<ServicePublicData> tableOrdering)
+{
+    var data = //create for example dictionary with ServicePublicData key and table data as value
+    var tableViewModel = new TableViewModel("columnId", func or expression for given cell, expression for whole widget);
+    return ViewModel(tableViewModel);
+}
+```
+
+Example of creating table:  
+```csharp
+<table>
+    <thead>
+    <tr>
+        <th>First column</th>
+        <th>Second column</th>
+    </tr>
+    </thead>
+    <tbody>
+        @foreach (var rowId in tableOrdering)
+        {
+            var firstColumnWidget = //widget for first column
+            var secondColumnWidget = //widget for second column
+            <tr>
+                <td>@firstColumnWidget.Execute(this, rowId)</td> //providing content for given rowId in first column
+                <td>@secondColumnWidget.Execute(this, rowId)</td> //providing content for given rowId in second column
+            </tr>
+        }
+    </tbody>
+</table>
+
+@foreach (var viewModel in AllTableViewModels) //each column widget can provide its for example javascript code
+{
+    @viewModel.Execute(this);
+}
+```
 
 ### Client-side rendering
 
-Example of this you can find in /ProductDrafts/IndexDiff action
+Example of this you can find in /ProductDrafts/IndexDiff action  
+
