@@ -57,6 +57,15 @@ public ActionResult SomePage()
     //viewModel action will be converted into page => page.Html.Action("_View", new { controller = "currentController", area = "currentArea", model = someModel, serviceKey = "specificServiceKey", modelState = this.ModelState, viewData = this.ViewData, containerId = "passedContainerId" })
     return ViewModel(viewModel);
 }
+
+[InternalAction]
+public ActionResult SomePage()
+{
+    var someModel = //creating model for view
+    var viewModel = ("widgetId", page => page.Html.Action("SomeView", new { controller = "someController", model = someModel });
+    //viewModel action will be converted into page => page.Html.Action("_View", new { controller = "someController", area = "currentArea", model = someModel, serviceKey = "specificServiceKey", modelState = this.ModelState, viewData = this.ViewData, containerId = "passedContainerId" })
+    return ViewModel(viewModel);
+}
 ```
 One important thing to note is when we want to pass model to view, we have to specify it as model parameter. If we pass it with different parameter name, then it won't be included in view.
 
