@@ -1,9 +1,7 @@
-### Who delivers view models
-
-
+### Publishing request
 
 ### Internal routing
 
 ### Data in view models
 
-### Returning view models
+### Gathering view models
