@@ -72,7 +72,32 @@ There is also a matter of invoking other actions, or views from rendered view - 
 
 ### Finding physical view files
 
-In order to render service specific view, we have to be able to find its physical file. Again because services are developed independently, there can be many views with the same names. To solve this, we create view engine for every service, that will know how to find view for this service. Because when asp.net mvc wants to render view it asks every view engine to provide it, we have to be able to provide that will be fired view engine only for service that we ask for. For this we can make use of service key, because when view engine is asked for view, it gets view name and route for that view. So because when we route to service view, we include service key, then each view engine can check if service key specified in route matches its own service key. If not, this means that this request is not for this view engine and it doesn't search for view. If service key matches, then it looks for given view name in its locations.
+In order to render service specific view, we have to be able to find its physical file. Again because services are developed independently, there can be many views with the same names. To solve this, we create view engine for every service, that will know how to find view for this service. Because when asp.net mvc wants to render view it asks every view engine to provide it, we have to be able to provide that will be fired view engine only for service that we ask for. For this we can make use of service key, because when view engine is asked for view, it gets view name and route for that view. So because when we route to service view, we include service key, then each view engine can check if service key specified in route matches its own service key. If not, this means that this request is not for this view engine and it doesn't search for view. If service key matches, then it looks for given view name in its locations.  
+Example of general view engine that every service view engine implements specifying its service key:  
+```csharp
+public abstract class ViewEngine : RazorViewEngine
+    {
+        public abstract string RouteServiceValue { get; }
+
+        public override ViewEngineResult FindPartialView(ControllerContext controllerContext, string partialViewName, bool useCache)
+        {
+            var searchedEngine = RouteServiceValue + "_ViewEngine";
+            var notFound = new ViewEngineResult(new[] { searchedEngine });
+            if (controllerContext.RouteData.DataTokens.ContainsKey(Consts.RouteServiceKey))
+                return (string)controllerContext.RouteData.DataTokens[Consts.RouteServiceKey] == RouteServiceValue ? base.FindPartialView(controllerContext, partialViewName, useCache) : notFound;
+            return notFound;
+        }
+
+        public override ViewEngineResult FindView(ControllerContext controllerContext, string viewName, string masterName, bool useCache)
+        {
+            var searchedEngine = RouteServiceValue + "_ViewEngine";
+            var notFound = new ViewEngineResult(new[] { searchedEngine });
+            if (controllerContext.RouteData.DataTokens.ContainsKey(Consts.RouteServiceKey))
+                return (string)controllerContext.RouteData.DataTokens[Consts.RouteServiceKey] == RouteServiceValue ? base.FindView(controllerContext, viewName, masterName, useCache) : notFound;
+            return notFound;
+        }
+    }
+```
 
 ### Template views
 
