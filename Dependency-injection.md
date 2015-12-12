@@ -103,3 +103,5 @@ public class WindsorBootstraper : ServiceWindsorInstaller //private service cont
             container.Install(new ExternalWindsorInstaller(path, _container)); //provide infrastructure needed for main app
         }
 ```
+Infrastructure needed in main app for integrating service with others, apart from resolving and releasing controllers, contains view engine and request handler. All other components are optional - as for example IApplicationConfiguration that have two methods to call when app starts and when it is closed in order to for instance release service container.  
+As this solution doesn't rely on features of specific container, you can use it with any dependency container you like.
