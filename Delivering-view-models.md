@@ -60,3 +60,76 @@ namespace ServiceApplicationNamespace
 ### Data in view models
 
 ### Gathering view models
+
+When we created view models for given page in specific service we want to return them to main application. Because service actions are invoked by mvc infrastructure, we can't simply return view models objects. To solve this, when service action is complete, mvc infrastructure invokes action result and on this signal service view model result is stored in HttpContext.Items dictionary with uniques key - for example service name as it's uniques. When request for given service completes, request handler for given service will extract view models from HttpContext.Items dictionary and returns view models to main application.  
+Example of publishing incoming request to specific service and gathering result:  
+```csharp
+ public class ViewModelResult : ActionResult
+    {
+        public IEnumerable<IViewModel> ViewModels { get; private set; } 
+
+        internal ViewModelResult()
+        {
+            ViewModels = new List<IViewModel>();
+        }
+
+        public ViewModelResult(IViewModel viewmodel)
+        {
+            ViewModels = new List<IViewModel>() {viewmodel};
+        }
+
+        public ViewModelResult(IEnumerable<IViewModel> viewModels)
+        {
+            ViewModels = new List<IViewModel>(viewModels);
+        }
+
+        public override void ExecuteResult(ControllerContext context)
+        {
+            foreach (var viewModel in ViewModels)
+            {
+                var cast = viewModel as ViewModel;
+                if (cast != null)
+                    cast.UpdateViewModel(context);
+            }
+
+            var key = (string) context.RouteData.DataTokens[Consts.RouteServiceKey];
+            var list = context.HttpContext.Items[key] as List<IViewModel> ?? new List<IViewModel>();
+            list.AddRange(ViewModels);
+            context.HttpContext.Items[key] = list;
+        }
+    }
+
+private async Task<IEnumerable<IViewModel>> GenerateResponse(RouteValueDictionary values)
+        {
+            if (Routes == null || !Routes.Any())
+                throw new NotImplementedException("Routes");
+            var viewModelsResultKey = (string)null;
+            var list = new List<IViewModel>();
+            var context = HttpContext.Current;
+            var wrap = new HttpContextWrapper(context);
+            var handler = GetHandler(wrap, values, out viewModelsResultKey);
+            if (handler != null)
+            {
+                try
+                {
+                    HttpContext.Current.Items[viewModelsResultKey] = new List<IViewModel>();
+                    await Task.Factory.FromAsync(handler.BeginProcessRequest, handler.EndProcessRequest, context, null);
+                    list = (List<IViewModel>)HttpContext.Current.Items[viewModelsResultKey] ?? new List<IViewModel>();
+                }
+                catch
+                {
+                }
+                finally
+                {
+                    HttpContext.Current.Items.Remove(viewModelsResultKey);
+                }
+                var ex = list.FirstOrDefault(p => p is ExceptionViewModel);
+                if (ex != null)
+                {
+                    var cast = ex as ExceptionViewModel;
+                    ExceptionDispatchInfo.Capture(cast.Exception).Throw();
+                }
+            }
+            return list;
+        }
+```
