@@ -34,14 +34,26 @@ Because routing is web application is one, that gets us to main application's ac
 As a result for each service there is created its own copy of global routing with customized namespace pointing to service namespace and when matching route is found, mvc handler is invoked to create and invoke specific action in specific controller. In effect service handler for given request will be action method, that is named the same as main application's action in controller that is named the same as main application's controller and optionally in area that is named the same as main application's area. In this way we can define service request handlers that are loosely coupled with main application and are logically consistent with incoming request.  
 Example of handling request:  
 ```csharp
-public ActionResult SomePage(some_parameters) //main app's action for handling request
+namespace MainApplicationNamespace
 {
-    //publishing request to services
+    public class SomeController : Controller
+    {
+        public ActionResult SomePage(some_parameters) //main app's action for handling request
+        {
+             //publishing request to services
+        }
+    }
 }
 
-public ActionResult SomePage(some_parameters) //service action for handling request
+namespace ServiceApplicationNamespace
 {
-    //handling request
+    public class SomeController : Controller
+    {
+        public ActionResult SomePage(some_parameters) //main app's action for handling request
+        {
+             //publishing request to services
+        }
+    }
 }
 ```
 
