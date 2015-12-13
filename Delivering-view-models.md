@@ -36,7 +36,7 @@ Example of handling request:
 ```csharp
 namespace MainApplicationNamespace
 {
-    public class SomeController : Controller
+    public class SomeController : WebController
     {
         public ActionResult SomePage(some_parameters) //main app's action for handling request
         {
@@ -47,7 +47,7 @@ namespace MainApplicationNamespace
 
 namespace ServiceApplicationNamespace
 {
-    public class SomeController : Controller
+    public class SomeController : ServiceController
     {
         public ActionResult SomePage(some_parameters) //main app's action for handling request
         {
