@@ -59,6 +59,20 @@ namespace ServiceApplicationNamespace
 
 ### Data in view models
 
+When service handles request it will either wants to just handle it, or it will want to provide view models for a page. For providing view models it will most probably create some model that will be displayed as a widget in some service view. In order to render view model we have to tell it how to render itself - we can do it by invoking Html.Action extension method on web view page, that will be rendered. We want to call action, not partial view because in partial view view data will contain view data from grid view and when Html.Action is called it will have its own view data created. So as we want to develop each service independently, we will most probably want to call Html.Action that will be converted into specific view as described in [rendering view models section](). We can also want to provide our service views with some view data, so we can just operate on ViewData dictionary directly in service action handler for current request and it will be copied to views that we specified in view models.  
+Example of createing view model:  
+```csharp
+[InternalAction]
+public ActionResult SomePage(some_parameters)
+{
+    ViewData["someData"] = //create objects
+    var someModel = //createing model that will be displayed in view model widget
+    var viewModel = new ViewModel("widgetId", page => page.Html.Action("SomeView", new { model = someModel });
+    return ViewModel(viewModel);
+}
+```
+Above code shows creating view model that will render content for specific widget by displaying SomeView with someModel as model passed to view and contained someData key in ViewData dictionary.  
+
 ### Gathering view models
 
 When we created view models for given page in specific service we want to return them to main application. Because service actions are invoked by mvc infrastructure, we can't simply return view models objects. To solve this, when service action is complete, mvc infrastructure invokes action result and on this signal service view model result is stored in HttpContext.Items dictionary with uniques key - for example service name as it's uniques. When request for given service completes, request handler for given service will extract view models from HttpContext.Items dictionary and returns view models to main application.  
