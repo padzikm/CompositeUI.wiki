@@ -120,3 +120,4 @@ public class RequestHandler
         }
 }
 ```
+Because when MvcHandler cannot find invoke handler for request, or something goes wrong, it throws exception, so we catch this exception. Because we want to pass any exception that was thrown in service action, we add excetion handler in all service controllers, so when exception is throw we catch, pack it into appropriate exception view model and completes request. After MvcHandler finishes, we unpack returned view models and if any of them is exception view model we rethrows contained exception as if it was thrown in direct call. In this way we can preserve stack trace and other informations.
