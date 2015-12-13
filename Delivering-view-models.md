@@ -51,7 +51,7 @@ namespace ServiceApplicationNamespace
     {
         public ActionResult SomePage(some_parameters) //main app's action for handling request
         {
-             //publishing request to services
+             //handling request in service
         }
     }
 }
