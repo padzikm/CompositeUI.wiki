@@ -62,27 +62,10 @@ namespace ServiceApplicationNamespace
 ### Gathering view models
 
 When we created view models for given page in specific service we want to return them to main application. Because service actions are invoked by mvc infrastructure, we can't simply return view models objects. To solve this, when service action is complete, mvc infrastructure invokes action result and on this signal service view model result is stored in HttpContext.Items dictionary with uniques key - for example service name as it's uniques. When request for given service completes, request handler for given service will extract view models from HttpContext.Items dictionary and returns view models to main application.  
-Example of publishing incoming request to specific service and gathering result:  
+Example of storing view models, publishing request and returning view models:  
 ```csharp
  public class ViewModelResult : ActionResult
     {
-        public IEnumerable<IViewModel> ViewModels { get; private set; } 
-
-        internal ViewModelResult()
-        {
-            ViewModels = new List<IViewModel>();
-        }
-
-        public ViewModelResult(IViewModel viewmodel)
-        {
-            ViewModels = new List<IViewModel>() {viewmodel};
-        }
-
-        public ViewModelResult(IEnumerable<IViewModel> viewModels)
-        {
-            ViewModels = new List<IViewModel>(viewModels);
-        }
-
         public override void ExecuteResult(ControllerContext context)
         {
             foreach (var viewModel in ViewModels)
@@ -99,7 +82,10 @@ Example of publishing incoming request to specific service and gathering result:
         }
     }
 
-private async Task<IEnumerable<IViewModel>> GenerateResponse(RouteValueDictionary values)
+
+public class RequestHandler
+{
+        private async Task<IEnumerable<IViewModel>> GenerateResponse(RouteValueDictionary values)
         {
             if (Routes == null || !Routes.Any())
                 throw new NotImplementedException("Routes");
@@ -132,4 +118,5 @@ private async Task<IEnumerable<IViewModel>> GenerateResponse(RouteValueDictionar
             }
             return list;
         }
+}
 ```
