@@ -66,7 +66,7 @@ Example of createing view model:
 public ActionResult SomePage(some_parameters)
 {
     ViewData["someData"] = //create objects
-    var someModel = //createing model that will be displayed in view model widget
+    var someModel = //createing model
     var viewModel = new ViewModel("widgetId", page => page.Html.Action("SomeView", new { model = someModel });
     return ViewModel(viewModel);
 }
