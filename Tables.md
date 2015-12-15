@@ -79,6 +79,8 @@ public ActionResult GetTable(string tableKey, List<ServicePublicData> orderData)
 ```
 You can see two attempts for getting table - first we make request only passing key to session data, so main application can extract data from session and pass it as parameter to services (we can let services extract data from session, but we can decouple them from knowing where data is stored and extract it in main app action). This will almost always succeed, but in some rare cases user may refresh page, before it is loaded and there may be following sequence of actions - request is handled again, widgets are gathered, order data for each table is stored in session, page is returned to user, ajax call for table from previously loaded page is handled and it removes data from session, ajax call for table from current page is handled and it finds that there is no data stored in session so it fails, second attempt is made - this time sending stored on client and serialized table order data. In most cases we will complete getting table successfully saving bandwith, but we're also prepared for rare cases, which can happen for example during server's high load time.  
 
+If we want to identify resources for table by logic expression that spans across many services - for example display data for every customer, that spent at least some amount of money and live in some specific region - we can return identificators from each service, and in main application perform logical operations on returned sets - for example intersect for and logical operation. 
+
 ### Server-side rendering
 
 Example of this you can find in /ProductDrafts/Index action  
